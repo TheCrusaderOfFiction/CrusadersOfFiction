@@ -134,8 +134,18 @@ em {
         grid-template-rows: auto auto;
     }
 
+    header a:first-child {
+        justify-self: stretch;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        min-height: 48px;
+        padding: 0 4px;
+        box-sizing: border-box;
+    }
+
     header img {
-        height: 56px;
+        height: 48px;
     }
 
     header a:nth-child(n + 2) {
@@ -143,8 +153,6 @@ em {
         padding: 0 4px;
         font-size: 0.8em;
     }
-
-    
 
     main,
     article {
