@@ -134,15 +134,6 @@ em {
         grid-template-rows: auto auto;
     }
 
-    header a:first-child {
-        grid-column: 1 / -1;
-        justify-self: center;
-    }
-
-    header a:last-child {
-        justify-self: center;
-    }
-
     header img {
         height: 56px;
     }
