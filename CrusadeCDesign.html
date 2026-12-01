@@ -17,7 +17,8 @@
     </header>
 
     <main class="grid-container">
-        <div class="card">
+        <div class="card"
+            data-description="Dai'chi is the protagonist of APIH. He's often arrogant and doesn't take opponents seriously when he fights. He has exceptional sword technique but lacks in the basic fundementals. Additionally he's slightly above average when it comes to magic.">
             <div class="card-images">
                 <img src="Images/Dai'chi1.jpeg" alt="Character 1">
                 <img src="Images/Daichi_Season_2.png" alt="Character 1">
@@ -25,54 +26,92 @@
             <p>Dai'chi Munakata - Season 2</p>
         </div>
 
-        <div class="card">
+        <div class="card" data-description="">
             <div class="card-images">
                 <img src="Images/Jesse.png" alt="Character 2">
             </div>
             <p>"Jesse" - Season 1-2</p>
         </div>
 
-        <div class="card">
+        <div class="card" data-description="">
             <div class="card-images">
                 <img src="Images/Satoshi.jpg" alt="Character 3">
             </div>
             <p>Satoshi Aidesa - Season 2</p>
         </div>
 
-        <div class="card">
+        <div class="card" data-description="">
             <div class="card-images">
                 <img src="Images/Krytheous.png" alt="Character 4">
             </div>
             <p>Krytheous - Season 1</p>
         </div>
 
-        <div class="card">
+        <div class="card" data-description="">
             <div class="card-images">
                 <img src="Images/Iori.png" alt="Character 5">
             </div>
             <p>Iori Tsukumo - Season 1-2</p>
         </div>
 
-        <div class="card">
+        <div class="card" data-description="">
             <div class="card-images">
                 <img src="Images/Joshua.png" alt="Character 6">
             </div>
             <p>Joshua Shēnyuān - Season 1-2</p>
         </div>
 
-        <div class="card">
-            <div class="card-images">
-
-            </div>
+        <div class="card" data-description="">
+            <div class="card-images"></div>
             <p>Lilith - No Design Yet</p>
         </div>
 
-        <div class="card">
-            <div class="card-images">
-
-            </div>
+        <div class="card" data-description="">
+            <div class="card-images"></div>
             <p>Aevum - No Design Yet</p>
         </div>
     </main>
 
+    <div id="character-tooltip"></div>
+
     <footer>&copy; 2026 CRUSADERS. All rights reserved.</footer>
+
+    <script>
+        const tooltip = document.getElementById('character-tooltip');
+        const cards = document.querySelectorAll('.card');
+
+        cards.forEach(card => {
+            card.addEventListener('mouseenter', () => {
+                const desc = card.getAttribute('data-description');
+                if (desc) {
+                    tooltip.textContent = desc;
+                    tooltip.style.display = 'block';
+                }
+            });
+
+            card.addEventListener('mousemove', (e) => {
+                const offset = 15; // Distance from cursor in pixels
+                let x = e.clientX + offset;
+                let y = e.clientY + offset;
+
+                // Prevent the box from going off the right or bottom edge of the screen
+                const tooltipRect = tooltip.getBoundingClientRect();
+                if (x + tooltipRect.width > window.innerWidth) {
+                    x = e.clientX - tooltipRect.width - offset;
+                }
+                if (y + tooltipRect.height > window.innerHeight) {
+                    y = e.clientY - tooltipRect.height - offset;
+                }
+
+                tooltip.style.left = `${x}px`;
+                tooltip.style.top = `${y}px`;
+            });
+
+            card.addEventListener('mouseleave', () => {
+                tooltip.style.display = 'none';
+            });
+        });
+    </script>
+</body>
+
+</html>
