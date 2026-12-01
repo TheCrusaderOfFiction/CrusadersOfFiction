@@ -139,6 +139,10 @@ em {
         justify-self: center;
     }
 
+    header a:last-child {
+        justify-self: center;
+    }
+
     header img {
         height: 56px;
     }
@@ -148,6 +152,8 @@ em {
         padding: 0 4px;
         font-size: 0.8em;
     }
+
+    
 
     main,
     article {
