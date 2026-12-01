@@ -69,6 +69,14 @@ header a:nth-child(n + 2):hover {
     background-color: #380000;
 }
 
+footer {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background-color: #380000;
+    height: 40px;
+}
+
 main {
     flex: 1;
     display: flex;
@@ -92,7 +100,8 @@ article {
 }
 
 article a {
-    color: aqua;
+    color: red;
+    text-decoration: underline;
 }
 
 em {
@@ -122,7 +131,7 @@ em {
     gap: 24px;
     width: 100%;
     box-sizing: border-box;
-    padding: 30px 20px 10px 20px; 
+    padding: 30px 20px 10px 20px;
 }
 
 .card {
@@ -148,7 +157,7 @@ em {
 .card-images img {
     height: 100%;
     width: auto;
-    flex-shrink: 0; 
+    flex-shrink: 0;
     object-fit: contain;
 }
 
@@ -160,3 +169,18 @@ em {
 }
 
 /* MAIN PAGE STYLES */
+
+.mainpage {
+
+    font-family: "Crusaders Gothic Transparent", serif;
+    font-style: normal;
+
+}
+
+
+.mainpage li{
+
+   font-size: x-large;
+
+}
+
